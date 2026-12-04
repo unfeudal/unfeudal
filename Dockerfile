@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build context: the repository root (server/ depends on ../shared).
-FROM dart:3.13.5@sha256:8604cbd137b6d67c24f49b916f2aa9b67d71b539576e0178bf161d831c9e344f AS build
+FROM dart:3.14.1@sha256:03af67a8d531455f8389a37a5cc58db468406d85e4cbb14d320aa4dabb030c70 AS build
 WORKDIR /src/server
 COPY shared/pubspec.yaml /src/shared/
 COPY server/pubspec.yaml server/pubspec.lock ./
@@ -11,7 +11,7 @@ COPY server ./
 RUN dart pub get --offline && dart build cli --target bin/server.dart -o /out
 
 # Same Debian release as the dart image, so the binary finds the glibc it was linked against.
-FROM debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="unfeudal-server" \
       org.opencontainers.image.version="${VERSION}" \
